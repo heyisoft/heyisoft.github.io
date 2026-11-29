@@ -32,15 +32,16 @@
 
   <main>
     <div class="container doc">
-      <p class="updated">Last updated: 8 August 2026</p>
+      <p class="updated">Last updated: 29 November 2026</p>
       <h1>Privacy Policy</h1>
 
       <div class="callout">
         <span class="star-inline">✦</span> The short version: Be Mind has <strong>no accounts</strong>.
         Your reading history lives <strong>on your device</strong>. The only data that leaves your phone
         is what is needed to compose your AI reading (your question, the drawn cards and your language),
-        anonymous usage analytics, and the standard advertising and subscription infrastructure of a
-        modern app — all handled by trusted providers such as Google and Apple.
+        anonymous usage analytics, and the standard advertising and in-app purchase infrastructure of a
+        modern app. Readings are composed by heyisoft's own server, which passes your request to
+        Google's Gemini API; your reading history is not stored on that server.
       </div>
 
       <h2>1. Who we are</h2>
@@ -62,11 +63,11 @@
         <tr>
           <td>Reading history (spread, drawn cards, your question, the generated reading text)</td>
           <td>Locally on your device (app database)</td>
-          <td>Showing your past readings; never uploaded as history</td>
+          <td>Showing your past readings; our server does not keep it as history</td>
         </tr>
         <tr>
           <td>Reading request (question text, drawn card IDs and orientations, spread key, app language)</td>
-          <td>Sent to Google's Firebase AI Logic (Gemini model) when you request a reading</td>
+          <td>Sent to heyisoft's server (ai.cockit.io), which forwards it to Google's Gemini API when you request a reading. The content is not written to disk or logs on our server; only its length is logged</td>
           <td>Composing your AI interpretation; processed transiently to generate the response</td>
         </tr>
         <tr>
@@ -81,7 +82,7 @@
         </tr>
         <tr>
           <td>Path of Destiny details (the name you enter, your mother's name if you provide it, and your date, time and place of birth)</td>
-          <td>Stored locally on your device, and sent to Google's Firebase AI Logic (Gemini model) when a Path of Destiny reading is composed</td>
+          <td>Stored locally on your device, and sent to heyisoft's server (ai.cockit.io), which forwards it to Google's Gemini API when a Path of Destiny reading is composed. Not written to disk or logs on our server</td>
           <td>Deriving your letter chart and birth-sky positions, and writing your profile and daily reading. Not linked to any account — the app has none</td>
         </tr>
         <tr>
@@ -91,18 +92,23 @@
         </tr>
         <tr>
           <td>App-integrity token (short-lived attestation)</td>
-          <td>Apple App Attest / Google Play Integrity, verified via Firebase App Check</td>
+          <td>Apple App Attest / Google Play Integrity, verified via Firebase App Check and checked by our server</td>
           <td>Confirming requests come from the genuine app and preventing abuse of the AI service</td>
         </tr>
         <tr>
-          <td>Advertising identifiers and ad interaction data (free tier)</td>
-          <td>Processed by Google AdMob</td>
-          <td>Showing the optional rewarded ads that unlock readings on the free tier</td>
+          <td>Purchase identifier and credit counters (a salted hash of your anonymous RevenueCat user ID, your credit balance and usage counts, and daily request counts)</td>
+          <td>Stored on heyisoft's server. We keep the identifier only as a salted hash, not in readable form. Not linked to your name, e-mail or any account</td>
+          <td>Keeping your credit balance, deducting a credit when a reading is generated, and limiting abuse. Counters are kept long-term, for as long as your balance matters and to prevent abuse</td>
         </tr>
         <tr>
-          <td>Purchase &amp; subscription records (Pro — Android only)</td>
-          <td>Processed by Google Play and our subscription manager RevenueCat. The iOS version has no in-app purchase and no subscription: every feature is free and supported by rewarded ads, so none of this applies there</td>
-          <td>Managing and restoring your Pro subscription; we never see your payment details</td>
+          <td>Advertising identifiers and ad interaction data </td>
+          <td>Processed by Google AdMob</td>
+          <td>Showing the optional rewarded ads that can unlock readings</td>
+        </tr>
+        <tr>
+          <td>Purchase records (credit purchases; existing Be Mind Pro subscriptions until they end. Android only)</td>
+          <td>Processed by Google Play and RevenueCat, which verifies purchases and provides your credit balance. The iOS version has no in-app purchases, so none of this applies there</td>
+          <td>Verifying your purchases, restoring them, and crediting your balance; we never see your payment details</td>
         </tr>
       </table>
 
@@ -110,7 +116,7 @@
       <ul>
         <li>No account, e-mail address or phone number — the app has no sign-up, and nothing you enter is tied to an identity.</li>
         <li>No contacts, photos, files or precise location. The birth place you may type for Path of Destiny is text you provide, not your device's location.</li>
-        <li>No server-side copy of your reading history.</li>
+        <li>No server-side copy of your reading history: our server does not store your questions, cards or readings. It does keep the purchase identifier hash and credit counters described above.</li>
         <li>Your birth date is never used for advertising, never sold, and never linked with third-party data about you.</li>
       </ul>
 
@@ -118,23 +124,25 @@
       <p>
         When you request a reading, your question (if you wrote one), the identities and
         orientations of the cards you drew, the spread you chose and your app language are
-        sent to <strong>Google's Firebase AI Logic</strong> service, which uses a
-        <strong>Gemini</strong> large-language model to compose the interpretation. This content is
-        used <strong>only</strong> to generate your reading. We do not use it to build advertising
-        profiles, and we do not sell it.
+        sent to <strong>heyisoft's own server (ai.cockit.io)</strong>. The server checks the
+        app-integrity token and your credit balance, then forwards the request to
+        <strong>Google's Gemini API</strong>, a large-language model, which composes the
+        interpretation. The content is used <strong>only</strong> to generate your reading. It is
+        not written to disk or to our logs (we log only its length), we do not use it to build
+        advertising profiles, and we do not sell it.
       </p>
       <p>
         <strong>Path of Destiny works the same way, with more of your details.</strong> To write your
         profile and your daily reading, the name you entered, your mother's name if you provided one,
-        and your date, time and place of birth are sent to the same service along with the chart
-        values derived from them. They are used solely to compose that reading, are not attached to
-        any account, and are not used for advertising. If you would rather not share them, simply do
-        not use Path of Destiny — every other part of the app works without it. Deleting your data in
-        Settings removes the copy held on your device.
+        and your date, time and place of birth are sent to the same server and on to the Gemini API
+        along with the chart values derived from them. They are used solely to compose that reading,
+        are not attached to any account, and are not used for advertising. If you would rather not
+        share them, simply do not use Path of Destiny; every other part of the app works without it.
+        Deleting your data in Settings removes the copy held on your device.
       </p>
       <p>
         Google processes this content as our service provider under the
-        <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase Data Processing Terms</a>.
+        <a href="https://ai.google.dev/gemini-api/terms" rel="noopener">Gemini API Additional Terms of Service</a>.
         Avoid including sensitive personal details in your questions; the question field is free text
         and whatever you type will be processed to produce the reading.
       </p>
@@ -150,30 +158,34 @@
       <p>
         To protect the reading service from abuse, the app also uses <strong>Firebase App Check</strong>,
         which obtains a short-lived attestation token from Apple App Attest or Google Play Integrity
-        to confirm that a request comes from the genuine, untampered app. App Check does not read the
+        to confirm that a request comes from the genuine, untampered app; our server verifies this token. App Check does not read the
         content of your readings. Both services are covered by
         <a href="https://policies.google.com/privacy" rel="noopener">Google's Privacy Policy</a>.
       </p>
 
-      <h2>7. Advertising (free tier)</h2>
+      <h2>7. Advertising</h2>
       <p>
-        The free tier unlocks readings by showing rewarded video ads served by
+        You can unlock some readings by watching rewarded video ads served by
         <strong>Google AdMob</strong>. AdMob may process your device's advertising identifier and
         ad-interaction signals under
         <a href="https://policies.google.com/privacy" rel="noopener">Google's Privacy Policy</a>.
         Where required (e.g. EEA/UK), you will be asked for consent, and on iOS the
-        App Tracking Transparency prompt applies. Pro subscribers see no ads.
+        App Tracking Transparency prompt applies.
       </p>
 
-      <h2>8. Subscriptions and purchases</h2>
+      <h2>8. Purchases and credits</h2>
       <p>
-        Be Mind Pro is an auto-renewing subscription sold through the <strong>Apple App Store</strong>
-        and <strong>Google Play</strong>; the stores handle the payment and we never see your card
-        details. We use <strong>RevenueCat</strong> as our subscription manager to validate purchase
-        receipts and keep your Pro status in sync across your devices. For this, RevenueCat processes
-        your store transaction data and an anonymous, app-generated identifier under its own
-        <a href="https://www.revenuecat.com/privacy" rel="noopener">Privacy Policy</a>. You can manage
-        or cancel the subscription anytime in your App Store or Google Play settings.
+        On Android, readings can also be opened with <strong>credits</strong>, a consumable in-app
+        item sold through <strong>Google Play</strong>; Google handles the payment and we never see
+        your card details. We use <strong>RevenueCat</strong> to verify purchases and to provide your
+        credit balance. For this, RevenueCat processes your store transaction data and an anonymous,
+        app-generated identifier under its own
+        <a href="https://www.revenuecat.com/privacy" rel="noopener">Privacy Policy</a>. Our server
+        keeps your credit balance and usage counters against a salted hash of that identifier.
+        Because the identifier is anonymous and is not tied to an account, clearing the app's data
+        or reinstalling without an Android backup restore may make your balance unavailable; use
+        "Restore purchases" or contact us. Be Mind Pro is no longer sold; existing subscribers keep
+        it until their paid period ends and can cancel anytime in Google Play settings.
       </p>
 
       <h2>9. Notifications</h2>
@@ -185,24 +197,25 @@
 
       <h2>10. Legal bases (GDPR / KVKK)</h2>
       <ul>
-        <li><strong>Performance of contract</strong> — processing your reading request and managing your subscription to deliver the service you asked for.</li>
+        <li><strong>Performance of contract</strong> — processing your reading request and managing your credits to deliver the service you asked for.</li>
         <li><strong>Consent</strong> — personalized advertising (where applicable) and notifications.</li>
-        <li><strong>Legitimate interests</strong> — securing and operating the service, anonymous analytics to improve the app, and app-integrity checks that prevent abuse of the free tier and the AI service.</li>
+        <li><strong>Legitimate interests</strong> — securing and operating the service, anonymous analytics to improve the app, and app-integrity checks that prevent abuse of the reading limits and the AI service.</li>
       </ul>
 
       <h2>11. Retention</h2>
       <ul>
         <li>Reading history stays on your device until you delete it ("Delete all data" in Settings) or uninstall the app.</li>
-        <li>Reading requests are processed transiently to generate the response and are subject to the short operational logging of our infrastructure and Google's AI service.</li>
-        <li>Analytics data is retained by Google under its own retention settings; advertising, purchase and subscription records are retained by Google, Apple and RevenueCat under their own policies.</li>
+        <li>Reading requests are processed transiently to generate the response. Our server does not store their content and logs only their length; Google's Gemini API handles them under its own terms.</li>
+        <li>Purchase identifier hash and credit counters on our server are kept long-term, while your balance is relevant and to prevent abuse. Write to us to have them deleted.</li>
+        <li>Analytics data is retained by Google under its own retention settings; advertising and purchase records are retained by Google, Apple and RevenueCat under their own policies.</li>
       </ul>
 
       <h2>12. Your rights</h2>
       <p>
         Depending on your jurisdiction (including GDPR and Turkish KVKK), you may have rights to
-        access, correct, delete or object to the processing of your personal data. Because almost
-        everything lives on your device, the most direct tool is the in-app
-        <em>Delete all data</em> action. For anything else, write to
+        access, correct, delete or object to the processing of your personal data. Because most
+        of your data lives on your device, the most direct tool is the in-app
+        <em>Delete all data</em> action. To have the purchase identifier hash and credit counters on our server deleted, or for anything else, write to
         <a href="mailto:heyisoft@gmail.com">heyisoft@gmail.com</a> and we will respond within 30 days.
       </p>
 
