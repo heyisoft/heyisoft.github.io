@@ -44,9 +44,8 @@
         tracking across other apps. Your settings, your bender values and your saved jobs
         stay on your phone. Two things leave the device: a Truemark Pro purchase, handled by
         Apple, Google and RevenueCat, and anonymous usage statistics that tell us which
-        screens get used &mdash; never the numbers you type, never your jobs. The one exception
-        is the digital level: the bend angle it was opened for and the angle you take from it
-        are counted (section 6).
+        screens get used &mdash; never the numbers you type, never your jobs. Sensor readings (level and pitch gauge
+        angles) never leave the phone either.
       </div>
 
       <h2>1. Who we are</h2>
@@ -77,9 +76,9 @@
       <h2>3. Sensors</h2>
       <p>
         The digital level and the pitch gauge read the phone's accelerometer. The reading is
-        used to draw the angle on screen and is not stored. If you take a measured angle from
-        the level into a calculator, that angle is counted in the usage statistics described in
-        section 6. The app does not use the camera, the microphone, your location, your
+        used to draw the angle on screen and is not stored. Sensor readings (level and pitch
+        gauge angles) never leave the phone; only the fact that the level was opened, and
+        whether a reading was taken into a calculator, is counted (section 6). The app does not use the camera, the microphone, your location, your
         contacts or your photos.
       </p>
 
@@ -125,9 +124,9 @@
       <ul>
         <li>which screen was opened, and in what order;</li>
         <li>that a result was opened, saved, copied, shared or printed &mdash; but
-          <strong>never the numbers you typed or the results</strong>, with one exception:</li>
-        <li>when the digital level is opened from a calculator, the bend angle it was opened
-          for, and the angle you take from it back into the calculator;</li>
+          <strong>never the numbers you typed or the results</strong>;</li>
+        <li>that the digital level was opened, and whether a reading was taken into a
+          calculator &mdash; <strong>never the angle itself</strong>;</li>
         <li>which bender model is selected and whether you measured your own take-up
           &mdash; the model, not your measurement;</li>
         <li>unit, language and theme settings;</li>
@@ -140,7 +139,7 @@
           (derived from IP, which is not stored) and app version.</li>
       </ul>
       <p>
-        Apart from those level angles, it does <strong>not</strong> record the measurements you type, the jobs you save,
+        It does <strong>not</strong> record sensor readings, the measurements you type, the jobs you save,
         your name, your e-mail address or your location. The app requests no advertising
         identifier &mdash; the Android <code>AD_ID</code> permission is explicitly removed
         from the package, and ad personalisation signals are switched off on iOS. Nothing is
